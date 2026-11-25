@@ -28,7 +28,6 @@ $(document).ready(function () {
       llenar_tabla_carrito(res);
     });
 
-    
   //BOTON PARA INCREMENTAR O DECREMENTAR PRODUCTOS DEL CARRITO
   $(document).on("click", "#btn_mas, #btn_menos", function (e) {
     e.preventDefault();
@@ -58,18 +57,13 @@ $(document).ready(function () {
 
   $("#btnAgregarAlCarrito").click(function (e) {
     e.preventDefault();
-    let id = $(this).data("id");
-    let nombre = $(this).data("nombre");
-    let imagen = $(this).data("imagen");
-    let cantidad = $("#cantidad_producto").val();
-    let precio_venta = $(this).data("precio-venta");
+    let id = $(this).data("id");   
+  
+    let cantidad = $("#cantidad_producto").val();   
 
     let producto = {
       id: id,
-      nombre: nombre,
-      imagen: imagen,
       cantidad: cantidad,
-      precio_venta: precio_venta,
       action: "agregar-producto",
     };
 
@@ -81,10 +75,9 @@ $(document).ready(function () {
       .then((res) => res.json())
       .then((res) => {
         console.log(res);
-        history.back();
+        window.location.reload();
+        //history.back();
       });
-
-
   });
 
   //BOTON BORRAR CARRITO (VACIAR) (En el listado en el navbar)
@@ -118,7 +111,6 @@ $(document).ready(function () {
     });
   });
 
-
   //BOTON ELIMINAR PRODUCTO DEL CARRITO
   //(En la tabla del carrito)
 
@@ -126,7 +118,6 @@ $(document).ready(function () {
     e.preventDefault();
     let id = $(this).data("id");
     //console.log(id);
-   
 
     fetch("./front/ajax/Carrito_ajax.php", {
       method: "POST",
@@ -138,15 +129,14 @@ $(document).ready(function () {
     })
       .then((res) => res.json())
       .then((res) => {
-        
-        if (res.status == "success") {          
+        if (res.status == "success") {
           llenar_carrito_icono(res.carrito);
           llenar_tabla_carrito(res.carrito);
-        }else{          
+        } else {
           window.location.reload();
         }
       })
-      .catch((error)=>console.log(error))
+      .catch((error) => console.log(error));
   });
 });
 
@@ -168,21 +158,26 @@ function llenar_carrito_icono(response) {
 //FUNCION PARA LLENA LA TABLA DEL CARRITO
 function llenar_tabla_carrito(response) {
   if (response.length > 0) {
-    
-      let TOTAL = 0;
+    let TOTAL = 0;
 
-    
-      $("#tabla_carrito_body").text("");
+    $("#tabla_carrito_body").text("");
 
-      response.forEach((prod, index) => {
-        let total_precio = prod.cantidad * prod.precio_venta;
-        TOTAL = TOTAL + total_precio;
+    response.forEach((prod, index) => {
+      let total_precio = prod.cantidad * prod.precio_venta;
+      TOTAL = TOTAL + total_precio;
 
-        $("#btn-vaciar-carrito").show();
-        $("#tabla_carrito_body").append(`
+      $("#btn-vaciar-carrito").show();
+      $("#tabla_carrito_body").append(`
                 <tr>
                 <td class="text-center">${++index}</td>
-                 <td class="text-center" > <img src="./admin/app/Views/assets/images_productos/${prod.imagen}" alt="" class="img-size-50  img-thumbnail" /> </td>
+                 <td class="text-center" > 
+                 <a href="index.php?view=detalle-producto&id=${prod.id}"  title="Ir al detalle">
+                 
+                 <img src="./admin/app/Views/assets/images_productos/${prod.imagen}" alt="" class="img-size-50  img-thumbnail img-link" />
+                 
+                 </a>
+                  
+                 </td>
                  <td class="bg-light" style="width:1%; white-space:nowrap; padding-right:10px;">${prod.nombre}</td>
                  <td class="bg-light " style="width:1%; white-space:nowrap; padding-right:20px;"><b>$${prod.precio_venta}</b></td>
                  <td class="bg-light text-left" style="width:1%;" >
@@ -207,16 +202,15 @@ function llenar_tabla_carrito(response) {
                 
                 </tr>
                 `);
-      });
+    });
 
-      $("#tabla_carrito_body").append(`
+    $("#tabla_carrito_body").append(`
                 <tr class="">
                     <td class=" p-2 text-right" colspan="5" ><h5><b>Total:</b></h5></td>
                     <td class=" p-2 text-left border "><h5><b>$${TOTAL}</b></h5></td>
                     <td></td>
                     </tr>    
                     `);
-    
   } else {
     $("#btn-vaciar-carrito").hide();
 

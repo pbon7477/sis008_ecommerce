@@ -28,34 +28,37 @@ if ($producto === null) {
 <div class="card card-solid">
   <div class="card-body">
     <div class="row">
+
       <div class="col-12 col-sm-6">
 
-        <div class="mb-3">
-          <h3 class="d-inline-block d-sm-none"><?= ucwords($producto['nombre']); ?></h3>
-        </div>
 
-        <div class="col-12">
+        <div class="col-12 border text-center p-4 rounded">
           <img src="<?= SERVER_URL; ?>admin/app/Views/assets/images_productos/<?= $producto['imagen']; ?>" class="product-image" style="width:50%;" alt="Product Image">
         </div>
-        <!--               <div class="col-12 product-image-thumbs">
+
+        <!--  
+        <div class="col-12 product-image-thumbs">
                 <div class="product-image-thumb active"><img src="../../dist/img/prod-1.jpg" alt="Product Image"></div>
                 <div class="product-image-thumb" ><img src="../../dist/img/prod-2.jpg" alt="Product Image"></div>
                 <div class="product-image-thumb" ><img src="../../dist/img/prod-3.jpg" alt="Product Image"></div>
                 <div class="product-image-thumb" ><img src="../../dist/img/prod-4.jpg" alt="Product Image"></div>
                 <div class="product-image-thumb" ><img src="../../dist/img/prod-5.jpg" alt="Product Image"></div>
-              </div> -->
+        </div>
+        -->
 
       </div>
-      <div class="col-12 col-sm-6">
-        <h3 class="my-3"><?= ucwords($producto['nombre']); ?></h3>
+
+
+      <div class="col-12 mt-2 col-sm-6 mt-sm-0 ">
+        <h4 class=" "><?= ucwords($producto['nombre']); ?></h4>
         <p><?= $producto['descripcion']; ?>.</p>
 
         <hr>
-        <h4>Stock: <?= $producto['stock']; ?></h4>
 
 
 
-        <div class="border bg-info py-2 px-3 mt-4">
+
+        <div class="border bg-light py-2 px-3 mt-4">
           <h2 class="mb-0">Precio:
             $<?= number_format($producto['precio_venta'], '0', '', '.'); ?>
           </h2>
@@ -96,50 +99,51 @@ if ($producto === null) {
           <div class="col-12 mt-3 ">
             <label for="cantidad_producto">Cantidad:</label>
             <div class="d-flex">
-              <button class="btn btn-success btn-menos" id="btn-menos"><i class="fa fa-minus"></i></button>
+              <button class="btn btn-outline-dark btn-menos" id="btn-menos"><i class="fa fa-minus"></i></button>
               <input type="number" class=" input-cantidad" name="cantidad_producto" id="cantidad_producto" value="1" min="1" required>
-              <button class="btn btn-success btn-mas" id="btn-mas"><i class="fa fa-plus"></i></button>
+              <button class="btn btn-outline-dark btn-mas" id="btn-mas"><i class="fa fa-plus"></i></button>
             </div>
           </div>
         </div>
 
         <br>
 
+        <div class="row">
+          <div class="col-12">
+
+            <div class="d-flex">
+
+              <button class="btn btn-success" id="btnAgregarAlCarrito"
+                data-id="<?php echo $producto['id']; ?>"
+                data-nombre="<?= $producto['nombre']; ?>"
+                data-imagen="<?= $producto['imagen']; ?>"
+                data-precio-venta="<?= $producto['precio_venta']; ?>">
+                <i class="fas fa-cart-plus fa-lg mr-2"></i>
+                Agregar al carrito
+              </button>
+
+              <button class="btn btn-outline-dark  ml-2 d-none" id="btnQuitarDelCarrito"><i class="fa fa-trash mr-2"></i>Quitar del carrito</button>
+
+            </div>
+
+          </div>
+        </div>
+
 
         <div class="row">
-          <div class="col-6">
-            <a href="index.php?view=productos" class="btn btn-outline-dark"><i class="fa fa-arrow-circle-left mr-1"></i> Volver a productos</a>
+
+          <div class="col-12 mt-5 text-left">
+            <button class="btn btn-outline-dark " id="btn-ir-a-productos"><i class="fa fa-arrow-circle-left mr-1"></i> ir a productos</button>
+            <button class="btn btn-outline-dark " id="btn-ir-al-carrito"><i class="fa fa-shopping-cart mr-1"></i> ir al carrito</button>
           </div>
 
-          <div class="col-6">
-            <button class="btn btn-dark btn " id="btnAgregarAlCarrito"
-              data-id="<?php echo $producto['id']; ?>"
-              data-nombre="<?= $producto['nombre']; ?>"
-              data-imagen="<?= $producto['imagen']; ?>"
-              data-precio-venta="<?= $producto['precio_venta']; ?>">
-              <i class="fas fa-cart-plus fa-lg mr-2"></i>
-              Agregar al carrito
-            </button>
-          </div>
+
         </div>
 
 
 
 
-        <div class="mt-4 product-share">
-          <a href="#" class="text-gray">
-            <i class="fab fa-facebook-square fa-2x"></i>
-          </a>
-          <a href="#" class="text-gray">
-            <i class="fab fa-twitter-square fa-2x"></i>
-          </a>
-          <a href="#" class="text-gray">
-            <i class="fas fa-envelope-square fa-2x"></i>
-          </a>
-          <a href="#" class="text-gray">
-            <i class="fas fa-rss-square fa-2x"></i>
-          </a>
-        </div>
+
 
       </div>
     </div>
@@ -170,6 +174,7 @@ if ($producto === null) {
   let existe = false;
   let cantidad_producto = document.querySelector('#cantidad_producto');
   let btnAgregarAlCarrito = document.querySelector('#btnAgregarAlCarrito');
+  let btnQuitarDelCarrito = document.querySelector('#btnQuitarDelCarrito');
   let id = "<?= $producto['id']; ?>";
 
 
@@ -205,11 +210,19 @@ if ($producto === null) {
             btnAgregarAlCarrito.classList.add('border');
             btnAgregarAlCarrito.classList.add('border-0');
             btnAgregarAlCarrito.setAttribute('disabled', true);
-            btnAgregarAlCarrito.innerHTML = `<i class="fa fa-check mr-2"></i> Agregado`;
+            btnAgregarAlCarrito.innerHTML = `<i class="fa fa-check mr-2"></i> Producto Agregado`;
 
+            btnQuitarDelCarrito.classList.remove('d-none');
+
+          } else {
+            btnQuitarDelCarrito.classList.add('d-none');
           }
+
+
         } else {
-          console.log(res.message)
+
+          console.log(res.message);
+
         }
       })
   }
@@ -278,4 +291,18 @@ if ($producto === null) {
 
 
   check_in_carrito();
+
+
+
+  //btn-ir-a-productos
+  const btn_ir_a_productos = document.querySelector('#btn-ir-a-productos');
+  const btn_ir_al_carrito = document.querySelector('#btn-ir-al-carrito');
+
+  btn_ir_a_productos.addEventListener('click', () => {
+    window.location.href = 'index.php?view=productos';
+  });
+
+  btn_ir_al_carrito.addEventListener('click', () => {
+    window.location.href = 'index.php?view=carrito';
+  });
 </script>
