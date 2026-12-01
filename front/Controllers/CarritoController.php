@@ -183,22 +183,22 @@ class CarritoController extends CarritoModel
 
         if (!is_numeric($id) && $id < 0) {
             $response = ['status' => 'error', 'message' => 'El id recibido no es un numero'];
-        }  
-        
-        if(isset($_SESSION['carrito'])){
+        }
+
+        if (isset($_SESSION['carrito'])) {
 
 
             foreach ($_SESSION['carrito'] as $producto) {
 
-                if ( $producto['id'] == $id) {
-                    $response = ['status' => 'success', 'message' => 'El producto ya fue agregado al carrito', 'existe' => true, 'cantidad'=>$producto['cantidad']];
+                if ($producto['id'] == $id) {
+                    $response = ['status' => 'success', 'message' => 'El producto ya fue agregado al carrito', 'existe' => true, 'cantidad' => $producto['cantidad']];
                     break;
                 } else {
                     $response = ['status' => 'success', 'message' => 'El producto no ha sido agregado al carrito', 'existe' => false];
                 }
             }
-        }else{
-            $response = ['status'=>'success','message'=>'Aun no se han ingresado productos al carrito'];
+        } else {
+            $response = ['status' => 'success', 'message' => 'Aun no se han ingresado productos al carrito'];
         }
 
         return $response;
@@ -207,42 +207,45 @@ class CarritoController extends CarritoModel
 
 
 
-    public function actualizar_cantidad( array $data){
+    public function actualizar_cantidad(array $data)
+    {
         $id = MainModel::limpiar_cadena($data['id']);
         $cantidad = MainModel::limpiar_cadena($data['nueva_cantidad']);
 
-        $response = ['status'=>'error'];
+        $response = ['status' => 'error'];
 
-        if( !is_numeric($id) || $id <= 0 ){
-            $response = ['status'=>'error', 'message'=>'El ID no corresponde'];            
+        if (!is_numeric($id) || $id <= 0) {
+            $response = ['status' => 'error', 'message' => 'El ID no corresponde'];
         }
-            
-        if( !is_numeric($cantidad) || $cantidad <= 0  ){
-            $response = ['status'=>'error', 'message'=>'La cantidad no corresponde'];
+
+        if (!is_numeric($cantidad) || $cantidad <= 0) {
+            $response = ['status' => 'error', 'message' => 'La cantidad no corresponde'];
         }
-            
-            foreach($_SESSION['carrito'] as $index=>$producto){
-                
-                if($producto['id'] == $id){
+
+        if (isset($_SESSION['carrito'])) {
+
+
+            foreach ($_SESSION['carrito'] as $index => $producto) {
+
+                if ($producto['id'] == $id) {
                     $_SESSION['carrito'][$index]['cantidad'] = $cantidad;
                     $response = [
-                        'status'=>'success',
-                        'message'=> 'La cantidad del producto '. $producto["nombre"] . ' ha sido actualizada a '. $cantidad .''
-                         ];
-        
+                        'status' => 'success',
+                        'message' => 'La cantidad del producto ' . $producto["nombre"] . ' ha sido actualizada a ' . $cantidad . ''
+                    ];
 
-                break;
-            }else{
-                $response = ['status'=>'error','No ha sido posible actualizar la cantidad'];
+
+                    break;
+                } else {
+                    $response = ['status' => 'error', 'No ha sido posible actualizar la cantidad'];
+                }
             }
+        }else{
+            $response = ['status' => 'error', 'message' => 'Aun no se ha agragado nada al carrito', 'carrito_empty'=>true];
+
         }
 
 
         return $response;
-
-
-
-
-
     }
 }

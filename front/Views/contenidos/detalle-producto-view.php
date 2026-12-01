@@ -62,6 +62,7 @@ if ($producto === null) {
           <h2 class="mb-0">Precio:
             $<?= number_format($producto['precio_venta'], '0', '', '.'); ?>
           </h2>
+          <div class="text-left" id="res_suma_cantidad"></div>
 
         </div>
 
@@ -91,6 +92,13 @@ if ($producto === null) {
           .btn-mas,
           .btn-menos {
             width: 50px;
+          }
+
+          /** estilo para el icono de la alerta  */
+          .icono-sin-fondo {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
           }
         </style>
 
@@ -210,9 +218,11 @@ if ($producto === null) {
             btnAgregarAlCarrito.classList.add('border');
             btnAgregarAlCarrito.classList.add('border-0');
             btnAgregarAlCarrito.setAttribute('disabled', true);
-            btnAgregarAlCarrito.innerHTML = `<i class="fa fa-check mr-2"></i> Producto Agregado`;
+            btnAgregarAlCarrito.innerHTML = `<i class="fa fa-cart-arrow-down mr-2"></i> Agregado`;
 
             btnQuitarDelCarrito.classList.remove('d-none');
+
+            calcular_cantidad_a_agregar(res.cantidad);
 
           } else {
             btnQuitarDelCarrito.classList.add('d-none');
@@ -250,12 +260,25 @@ if ($producto === null) {
     }
     cantidad_producto.value = nueva_cantidad;
     actualizar_cantidad(nueva_cantidad);
+
   })
 
 
   //Evento para cuando ingrese manualmente
   cantidad_producto.addEventListener('change', (e) => {
+    normalizar_cantidad(e.target.value);
     actualizar_cantidad(e.target.value);
+    calcular_cantidad_a_agregar(e.target.value);
+
+
+  })
+
+  cantidad_producto.addEventListener('keyup', (e) => {
+    normalizar_cantidad(e.target.value);
+    actualizar_cantidad(e.target.value);
+    calcular_cantidad_a_agregar(e.target.value);
+
+
   })
 
 
@@ -278,7 +301,13 @@ if ($producto === null) {
       })
       .then(res => res.json())
       .then(res => {
-        console.log(res)
+        if (res.carrito_empty === false) {
+          console.log(res)
+        } else {
+          console.log(res)
+          calcular_cantidad_a_agregar(nueva_cantidad);
+
+        }
       })
 
 
@@ -304,5 +333,63 @@ if ($producto === null) {
 
   btn_ir_al_carrito.addEventListener('click', () => {
     window.location.href = 'index.php?view=carrito';
+  });
+
+
+
+
+
+  //calcular cantidad a agragar
+
+  function calcular_cantidad_a_agregar(cantidad) {
+    console.log(cantidad);
+
+    let precio = parseFloat(`<?= $producto['precio_venta']; ?>`);
+    console.log({
+      cantidad: cantidad,
+      precio: (precio * cantidad)
+    });
+    document.querySelector('#res_suma_cantidad').innerHTML = `<p>${cantidad} unidades por $${(precio*cantidad).toLocaleString('es-CL')}</p>`;
+
+  }
+
+
+
+
+  //normalizar siempre a 1
+  function normalizar_cantidad(current) {
+    if (current < 1) {
+      cantidad_producto.value = 1;
+    }
+  }
+
+
+
+  //accion quitar producto del carrito
+  btnQuitarDelCarrito.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    Swal.fire({
+        title: 'Quita producto',
+        text: '¿Seguro desea quitar este producto del carrito?',
+        icon: 'info',
+        iconHtml: '<i class="fas fa-cart-arrow-down"></i>',
+        customClass: {
+          icon: 'icono-sin-fondo'
+        },
+        showCancelButton: true,
+        confirmButtonText: 'Si, quitar el producto',
+        cancelButtonText: 'Cancelar',
+        confirmButtonColor: '#222',
+        cancelButtonColor: ''
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          console.log("Quitar producto del carrito")
+        } else {
+          console.log('Cancelar');
+        }
+      })
+
   });
 </script>

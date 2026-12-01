@@ -57,9 +57,9 @@ $(document).ready(function () {
 
   $("#btnAgregarAlCarrito").click(function (e) {
     e.preventDefault();
-    let id = $(this).data("id");   
-  
-    let cantidad = $("#cantidad_producto").val();   
+    let id = $(this).data("id");
+
+    let cantidad = $("#cantidad_producto").val();
 
     let producto = {
       id: id,
@@ -179,7 +179,7 @@ function llenar_tabla_carrito(response) {
                   
                  </td>
                  <td class="bg-light" style="width:1%; white-space:nowrap; padding-right:10px;">${prod.nombre}</td>
-                 <td class="bg-light " style="width:1%; white-space:nowrap; padding-right:20px;"><b>$${prod.precio_venta}</b></td>
+                 <td class="bg-light " style="width:1%; white-space:nowrap; padding-right:20px;"><b>$${prod.precio_venta.toLocaleString("es-CL")}</b></td>
                  <td class="bg-light text-left" style="width:1%;" >
                  
                  <div class="d-flex justify-content-start">
@@ -196,7 +196,7 @@ function llenar_tabla_carrito(response) {
 
                     </td>
                  
-                 <td class="bg-light" class="text-center"><b>$${total_precio}</b></td>
+                 <td class="bg-light" class="text-center"><b>$${total_precio.toLocaleString("es-CL")}</b></td>
                  <td class="" id="action"><button class="btn btn-sm btn-outline-danger" id="btn_borrar_producto" data-id="${prod.id}" title="Eliminar producto del carrito" ><i class="fas fa-trash"></i></button></td>
 
                 
@@ -207,8 +207,8 @@ function llenar_tabla_carrito(response) {
     $("#tabla_carrito_body").append(`
                 <tr class="">
                     <td class=" p-2 text-right" colspan="5" ><h5><b>Total:</b></h5></td>
-                    <td class=" p-2 text-left border "><h5><b>$${TOTAL}</b></h5></td>
-                    <td></td>
+                    <td class=" p-2 text-left border " colspan="2" ><h5><b>$${TOTAL.toLocaleString("es-CL")}</b></h5></td>
+                    
                     </tr>    
                     `);
   } else {
