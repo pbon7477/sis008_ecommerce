@@ -245,7 +245,7 @@ class ProductosController  extends ProductosModel
         $buscar = MainModel::limpiar_cadena($_POST['buscar']);
 
         //Consulta para obtener la cantidad de registros ( filas )
-        $sql = "SELECT id FROM productos WHERE nombre AND stock > 0 LIKE '%" . $buscar . "%';";
+        $sql = "SELECT id FROM productos WHERE nombre LIKE '%" . $buscar . "%' AND stock > 0;";
         $resultados = MainModel::ejecutar_consulta_simple($sql);
 
 

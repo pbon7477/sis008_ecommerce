@@ -1,18 +1,29 @@
 .bg-primary {
-    background-color:#3c8dbc !important;
+  background-color: #3c8dbc !important;
+}
+
+.bg-orange {
+  background-color: orange;
+  color: white !important;
+  border: 1px solid orangered !important;
+}
+
+.bg-green2 {
+  border: 1px solid #cbcbcb;
+  background: red;
+  background-color: #3adf11;
+
+  color: white !important;
+}
+
+.bg-green{
+    background-color: green;
+    color:#fff;
+    border:0px solid rgb(1, 80, 1) !important;
 }
 
 
-.bg-orange{
-    background-color: orange;
-    color:white !important;
-}
-
-.bg-green2{
-    border:1px solid #cbcbcb;
-    background:red;
-    background-color: #3adf11;
-    
-    color:white !important;
-    
+.bg-grey{
+    background:grey;
+    color:#fff;
 }

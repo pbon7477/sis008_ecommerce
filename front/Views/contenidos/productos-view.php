@@ -109,13 +109,15 @@
             function check_producto_seleccionado_carrito_actual() {
                 let resultado = null;
 
-                fetch('./front/ajax/Carrito_ajax.php',{
-                    method:'POST',
-                    headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify({
-                        action:'leer-carrito'
+                fetch('./front/ajax/Carrito_ajax.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            action: 'leer-carrito'
+                        })
                     })
-                })
                     .then(res => res.json())
                     .then(res => {
                         let productos_en_carrito = res;
@@ -148,7 +150,7 @@
 
                         //console.log(ids_encontrados);
 
-                        let img_container_producto = document.querySelectorAll('.img-container img');
+/*                         let img_container_producto = document.querySelectorAll('.img-container img');
                         img_container_producto.forEach((img) => {
 
                             let id_imagen = img.getAttribute('data-id');
@@ -168,6 +170,29 @@
 
 
 
+                        }) */
+
+                        //cambiar color del boton si esta seleccionado
+                        let btnsAgregarAlCarritoFront = document.querySelectorAll('#btnAgregarAlCarritoFront');
+                        btnsAgregarAlCarritoFront.forEach((btn) => {
+                            let id = btn.getAttribute('data-id');
+
+                            ids_encontrados.map((el) => {
+
+                                if (el == id) {
+                                    console.log(id);
+
+                                    btn.innerHTML = `<i class='fa fa-check' ></i> Agregado`;
+                                    btn.style.pointerEvents = "none";
+
+                                    btn.classList.add('bg-green');
+
+                                    console.log(btn.getAttribute('class'));
+                                }
+
+                            })
+
+
                         })
 
 
@@ -182,5 +207,4 @@
             //Carga la animacion del icono
             document.querySelector('#badgeProductos').classList.add('parpadeo-dos-veces');
             document.querySelector('#badgeProductos_2').classList.add('parpadeo-dos-veces');
-            
         </script>

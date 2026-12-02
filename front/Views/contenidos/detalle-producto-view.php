@@ -121,7 +121,7 @@ if ($producto === null) {
 
             <div class="d-flex">
 
-              <button class="btn btn-success" id="btnAgregarAlCarrito"
+              <button class="btn bg-green" id="btnAgregarAlCarrito"
                 data-id="<?php echo $producto['id']; ?>"
                 data-nombre="<?= $producto['nombre']; ?>"
                 data-imagen="<?= $producto['imagen']; ?>"
@@ -192,6 +192,8 @@ if ($producto === null) {
 
 
 
+
+
   function check_in_carrito() {
 
 
@@ -214,11 +216,12 @@ if ($producto === null) {
           console.log(res);
           if (res.existe == true) {
             cantidad_producto.value = res.cantidad;
-            btnAgregarAlCarrito.classList.add('bg-success');
-            btnAgregarAlCarrito.classList.add('border');
-            btnAgregarAlCarrito.classList.add('border-0');
-            btnAgregarAlCarrito.setAttribute('disabled', true);
-            btnAgregarAlCarrito.innerHTML = `<i class="fa fa-cart-arrow-down mr-2"></i> Agregado`;
+            btnAgregarAlCarrito.classList.add('bg-green');
+            btnAgregarAlCarrito.style.pointerEvents = "none";
+            btnAgregarAlCarrito.style.opacity = 1;
+            btnAgregarAlCarrito.disabled = true;
+
+            btnAgregarAlCarrito.innerHTML = `<i class="fas fa-check mr-2"></i> Agregado`;
 
             btnQuitarDelCarrito.classList.remove('d-none');
 
@@ -370,7 +373,7 @@ if ($producto === null) {
     e.preventDefault();
 
     Swal.fire({
-        title: 'Quita producto',
+        title: 'Quitar producto',
         text: '¿Seguro desea quitar este producto del carrito?',
         icon: 'info',
         iconHtml: '<i class="fas fa-cart-arrow-down"></i>',
@@ -385,7 +388,26 @@ if ($producto === null) {
       })
       .then((result) => {
         if (result.isConfirmed) {
-          console.log("Quitar producto del carrito")
+
+          let id = `<?= $producto['id']; ?>`;
+
+          fetch('<?= SERVER_URL; ?>front/ajax/Carrito_ajax.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                id: id,
+                action: 'borrar-producto'
+              })
+
+            })
+            .then(res => res.json())
+            .then(res => {
+              console.log(res);
+              window.location.reload();
+            })
+
         } else {
           console.log('Cancelar');
         }
