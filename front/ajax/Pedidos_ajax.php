@@ -44,6 +44,14 @@ if (isset($_POST['action'])) {
 
             $_SESSION['codigo_pedido'] = $pedido_guardado['codigo_pedido'];
 
+
+            //vaciamos el carrito y vaciamos los datos del destinatario
+            $_SESSION['carrito'] = [];
+            $_SESSION['destinatario']['nombre'] = '';
+            $_SESSION['destinatario']['email'] = '';
+            $_SESSION['destinatario']['direccion'] = '';
+            $_SESSION['destinatario']['telefono'] = '';
+
             $response = [
                 "status" => true,
                 "message" => "El pedido ha sido registrado exitosamente en la BBDD"
@@ -63,16 +71,13 @@ if (isset($_POST['action'])) {
 
         echo json_encode($response);
         exit();
-
-    } 
+    }
 
 
 
     $response = ["status" => false, "message" => "La acción es incorrecta"];
     echo json_encode($response);
     exit();
-
-
 } else {
     $response = ['status' => 'error', 'message' => 'Acción no permitida'];
     echo json_encode($response);

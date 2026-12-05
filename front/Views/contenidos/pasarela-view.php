@@ -54,12 +54,8 @@ if (!isset($_SESSION['id_cliente'])  || $_SESSION['destinatario']['nombre'] == '
 <hr>
 
 
-<div class="alert alert-success p-3 border text-center ">
 
-    <p><i class="fas fa-comment mr-2 "></i>El método de pago y la entrega se coordinan directamente por <u><i class="fab fa-whatsapp mx-1"></i>WhatsApp</u>
-    </p>
-</div>
-<i class="fa fa-whatsapp fa-2x"></i>
+
 
 <?php if (isset($_SESSION['id_cliente'])) {  ?>
 
@@ -118,6 +114,16 @@ if (!isset($_SESSION['id_cliente'])  || $_SESSION['destinatario']['nombre'] == '
 
         </div>
     </div>
+
+
+    <div class="alert alert-success p-3 border text-center ">
+
+    <p><i class="fas fa-comment mr-2 "></i>El método de pago y la entrega se coordinan directamente por <u><i class="fab fa-whatsapp mx-1"></i>WhatsApp</u>
+    </p>
+</div>
+
+
+
 
 
     <div class="row" id="row-checkbox-accept">

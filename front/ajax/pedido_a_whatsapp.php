@@ -6,8 +6,6 @@ header("Access-Control-Allow-Methods:POST");
 header("Access-Control-Allow-Headers:Content-Type");
 
 
-
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(["success" => false, "message" => "Acceso invalido"]);
     exit();
@@ -17,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $data = file_get_contents('php://input');
 $data = json_decode($data, true);
 
-if (isset($data['action']) && $data['action'] == 'pedido_whatsapp') {
+if (isset($data['action']) && $data['action'] == 'pedido-whatsapp') {
 
     $codigo_pedido = $data['codigo_pedido'];
     $id_cliente = $data['id_cliente'];
@@ -50,7 +48,7 @@ if (isset($data['action']) && $data['action'] == 'pedido_whatsapp') {
     $texto = "Nuevo pedido desde el sitio: \n" . SERVER_URL . "\n\n" .
         "Código: " . $datos_pedido['codigo'] . "\n" .
         "Nombre: " . $cliente['cli_nombre'] . "\n" .
-        "Destinatario: " . $destinatario['des_nombre'] . "\nEstado: " . ucwords($datos_pedido['estado']) . "\n\nProductos:\n\n";
+        "Destinatario: " . $destinatario['des_nombre'] . "\nDireccion: " . "\nDirección: ". $destinatario['des_direccion'] ."\nEstado: ". ucwords($datos_pedido['estado']) . " \n\nProductos:\n\n";
 
     foreach ($productos as $el) {
         $texto .= "Nombre: " . $el['nombre'] . "\nCantidad: " . $el['cantidad'] . "\nPrecio(por unidad): $" . number_format($el['precio_venta'],0,'','.') . "\nPrecio total: $" . number_format($el['precio_total'],0,'','.') . "\n\n";
@@ -58,7 +56,7 @@ if (isset($data['action']) && $data['action'] == 'pedido_whatsapp') {
 
     $texto .= "\nPrecio Total del pedido: $" . number_format($precio_total['det_precio_total'], 0, '', '.');
 
-    $texto .= "\nEl pago lo realiza al recibir el pedido.";
+    $texto .= "\nEl pago se realiza al recibir el pedido.";
 
    
 
@@ -75,6 +73,7 @@ if (isset($data['action']) && $data['action'] == 'pedido_whatsapp') {
 
     echo json_encode($response);
     exit();
+    
 } else {
     echo "Acceso denegado";
 }

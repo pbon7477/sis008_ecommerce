@@ -59,7 +59,7 @@ if (!isset($_SESSION['codigo_pedido'])) {
 <div class="row">
     <div class="col-md-5 mx-auto border border-1 ">
         <div class="d-flex flex-column justify-content-center align-items-center">
-            <a href="#" id="btn-envio-whatsapp"><button class="btn btn-success mb-2"><i class="fab fa-whatsapp mr-2"></i> Pedir por WhatsApp Ahora</button></a>
+            <a href="#" id="btn-envio-whatsapp"><button class="btn btn-success mb-2"><i class="fab fa-whatsapp mr-2"></i> Avisar por WhatsApp Ahora</button></a>
             <a href="<?= SERVER_URL ?>front/descargar_comprobante.php?id_cli=<?= $_SESSION['id_cliente'] ?>&cp=<?= $_SESSION['codigo_pedido']; ?>" target="_blank" id="btn_descargar_comprobante"><button class="btn btn-outline-dark mb-2"><i class="fa fa-file-pdf mr-2"></i>Descargar comprobante PDF</button></a>
             <a href="<?= SERVER_URL; ?>"> <button class="btn btn-outline-dark mb-2"><i class="fas fa-home mr-2"></i>Volver a la tienda</button></a>
         </div>
@@ -73,15 +73,10 @@ if (!isset($_SESSION['codigo_pedido'])) {
 <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-        function vaciar_carrito_y_destinatario() {
-            fetch("<?= SERVER_URL; ?>front/ajax/Vaciar_carrito_y_destinatario.php")
-                .then(res => res.json())
-                .then(res => {
-                    console.log(res);
-                    document.querySelector('#badgeProductos').innerHTML = '';
-
-                })
-        }
+        let btn_envio_whatsapp = document.querySelector('#btn-envio-whatsapp');
+        btn_envio_whatsapp.addEventListener('click', () => {
+            enviar_pedido_a_whatsapp();
+        })
 
 
 
@@ -92,28 +87,27 @@ if (!isset($_SESSION['codigo_pedido'])) {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        action: 'pedido_whatsapp',
+                        action: 'pedido-whatsapp',
                         codigo_pedido: '<?= $_SESSION['codigo_pedido'] ?>',
                         id_cliente: '<?= $_SESSION['id_cliente'] ?>'
                     })
                 })
                 .then(res => res.json())
                 .then(res => {
-                    console.log(res);
-                    let btn_envio_whatsapp = document.querySelector('#btn-envio-whatsapp');
-                    btn_envio_whatsapp.setAttribute('href', res.url);
-                    btn_envio_whatsapp.setAttribute('target', '_blank');
 
-                    //forzar click:
-                    btn_envio_whatsapp.click();
-
+                if(res.status){
+                    console.log({res});
+                    window.open(res.url, '_blank');
+                }else{
+                    cosnole.log(res)
+                }
 
                 })
         }
 
-        vaciar_carrito_y_destinatario();
 
-        enviar_pedido_a_whatsapp();
+
+
 
     });
 </script>

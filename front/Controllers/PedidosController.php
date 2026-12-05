@@ -247,7 +247,7 @@ class PedidosController extends PedidosModel
 
 
 
-    public function get_pedido_detalle($id_pedido, $id_cliente){
+    public function get_pedido_detalle(int $id_pedido, int $id_cliente){
             
             $cliente_y_destinatario = PedidosModel::get_pedido_detalle_cliente_y_destinatario($id_pedido, $id_cliente);
             $productos = PedidosModel::get_pedido_detalle_productos($id_pedido, $id_cliente);
